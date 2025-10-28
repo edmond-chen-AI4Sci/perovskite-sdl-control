@@ -18,15 +18,15 @@ def send_command(ser, command):
 
 def control_pumps_and_measure_spectrum(
         percent_pump1, percent_pump2, percent_pump3, percent_pump4,
-        percent_pump5, percent_pump6, percent_pump7, percent_pump8,
+        percent_pump5, percent_pump6, percent_pump7,
         method_index=0):
 
     # Microwave API configuration
-    host = '192.168.15.5'
-    port = '1234'
+    host = 'YOUR_IP'
+    port = 'XXXX'
     base_url = f'https://{host}:{port}/api'
-    username = 'Administrator'
-    password = 'RW304'
+    username = 'YOUR_USERNAME'
+    password = 'YOUR_PASSWORD'
 
     # Authentication to get Bearer Token
     auth_response = requests.get(f'{base_url}/auth', auth=HTTPBasicAuth(username, password), verify=False)
@@ -288,3 +288,4 @@ control_pumps_and_measure_spectrum(
 )
 # Dead volume wash
 run_channel1_and_hplc_20ml(syringe_port='COM4', hplc_port='COM4', hplc_flow_rate_ml_min=20.0, comment='ODE')
+
